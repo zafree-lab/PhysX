@@ -87,9 +87,6 @@ def configure(conf):
 		name = 'win_' + arch
 		env = msvc_env(conf, arch)
 		args.append('-DNV_USE_STATIC_WINCRT=ON')
-		if arch == 'x86':
-			# padding warnings must not stop the 32 bit build
-			args.append('-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /WX-')
 
 	folder = root + '/build/' + name
 	args += ['-DPX_OUTPUT_LIB_DIR=' + folder + '/out', '-DPX_OUTPUT_BIN_DIR=' + folder + '/out']

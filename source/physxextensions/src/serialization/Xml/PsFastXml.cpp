@@ -324,7 +324,7 @@ class MyFastXml : public physx::shdfnd::FastXml
 				const char* text = mStack[i];
 				if(text)
 				{
-					uint64_t tlen = strnlen(text, UINT64_MAX - 1);
+					uint64_t tlen = strnlen(text, SIZE_MAX - 1);
 					const char* copy = static_cast<const char*>(mCallback->allocate(tlen + 1));
 					PxMemCopy(const_cast<void*>(static_cast<const void*>(copy)), text, tlen + 1);
 					mStack[i] = copy;

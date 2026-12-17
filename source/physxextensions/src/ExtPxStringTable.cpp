@@ -43,7 +43,7 @@ namespace
 			const THashMapType::Entry* existing( mHashMap.find( inSrc ) );
 			if ( existing == NULL )
 			{
-				size_t len( strnlen( inSrc, UINT64_MAX - 1 ) );
+				size_t len( strnlen( inSrc, SIZE_MAX - 1 ) );
 				len += 1;
 				char* newMem = reinterpret_cast<char*>(mWrapper.getAllocator().allocate( len, "PxStringTableImpl: const char*", PX_FL));
 				physx::Pxstrlcpy( newMem, len, inSrc );

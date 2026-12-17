@@ -64,7 +64,7 @@ namespace physx { namespace Sn {
 			XmlReaderWriter& theReader( editor );
 			theReader.setNode( *topNode );
 			char nameBuffer[512] = {0};
-			size_t nameLen = strnlen( topNode->mName, UINT64_MAX - 1 );
+			size_t nameLen = strnlen( topNode->mName, SIZE_MAX - 1 );
 			//For each default property entry for this node type.
 			for ( const RepXDefaultEntry* item = defaults + entry->second; Pxstrncmp( item->name, topNode->mName, nameLen ) == 0; ++item )
 			{

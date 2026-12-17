@@ -31,7 +31,7 @@ Return the index of the highest set bit. Undefined for zero arg.
 */
 PX_INLINE uint32_t PxHighestSetBitUnsafe(uint64_t v)
 {
-	return uint32_t(63 - __builtin_clzl(v));
+	return uint32_t(63 - __builtin_clzll(v));
 }
 
 /*!
@@ -47,7 +47,7 @@ Return the index of the lowest set bit. Undefined for zero arg.
 */
 PX_INLINE uint32_t PxLowestSetBitUnsafe(uint64_t v)
 {
-	return uint32_t(__builtin_ctzl(v));
+	return uint32_t(__builtin_ctzll(v));
 }
 
 /*!

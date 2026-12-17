@@ -30,14 +30,26 @@ int main()
 
 	PxMaterial *mat = physics->createMaterial( 0.5f, 0.5f, 0.1f );
 
-	// a cooked triangle floor, like a map
-	const PxVec3 verts[4] = { PxVec3( -20, 0, -20 ), PxVec3( 20, 0, -20 ), PxVec3( 20, 0, 20 ), PxVec3( -20, 0, 20 ) };
-	const PxU32 tris[6] = { 0, 2, 1, 0, 3, 2 };
+	// a cooked triangle floor like a map, many triangles so the tree has levels
+	const int side = 64;
+	static PxVec3 verts[( side + 1 ) * ( side + 1 )];
+	static PxU32 tris[side * side * 6];
+	for( int z = 0; z <= side; z++ )
+		for( int x = 0; x <= side; x++ )
+			verts[z * ( side + 1 ) + x] = PxVec3( x * 0.625f - 20, 0, z * 0.625f - 20 );
+	for( int z = 0, n = 0; z < side; z++ )
+		for( int x = 0; x < side; x++ )
+		{
+			const PxU32 v = z * ( side + 1 ) + x;
+			const PxU32 quad[6] = { v, v + side + 1, v + 1, v + 1, v + side + 1, v + side + 2 };
+			for( PxU32 q : quad )
+				tris[n++] = q;
+		}
 	PxTriangleMeshDesc md;
-	md.points.count = 4;
+	md.points.count = ( side + 1 ) * ( side + 1 );
 	md.points.stride = sizeof( PxVec3 );
 	md.points.data = verts;
-	md.triangles.count = 2;
+	md.triangles.count = side * side * 2;
 	md.triangles.stride = 3 * sizeof( PxU32 );
 	md.triangles.data = tris;
 	const PxCookingParams cooking( physics->getTolerancesScale());
@@ -79,6 +91,15 @@ int main()
 
 	PxRaycastBuffer hit;
 	CHECK( scene->raycast( PxVec3( 0, 10, 0 ), PxVec3( 0, -1, 0 ), 100, hit ) && hit.block.actor == box );
+
+	// every part of the floor answers a ray
+	for( int i = 0; i < 100; i++ )
+	{
+		const PxVec3 from( float( i % 10 ) * 3.7f - 17, 10, float( i / 10 ) * 3.7f - 17 );
+		PxRaycastBuffer down;
+		CHECK( PxGeometryQuery::raycast( from, PxVec3( 0, -1, 0 ), PxTriangleMeshGeometry( mesh ), PxTransform( PxIdentity ), 100,
+			PxHitFlag::eDEFAULT, 1, &hit.block ));
+	}
 
 	// the 64 bit scans that x86 lacks
 	CHECK( PxLowestSetBitUnsafe( PxU64( 1 ) << 40 ) == 40 && PxHighestSetBitUnsafe( PxU64( 1 ) << 40 ) == 40 );

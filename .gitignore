@@ -2,3 +2,4 @@ build/
 .lock-waf*
 waf3-*/
 __pycache__/
+include/PxConfig.h

@@ -52,7 +52,7 @@ PxU32 getBinaryPlatformTag()
 	return sBinaryPlatformTags[0];
 #elif PX_WINDOWS && PX_X64
 	return sBinaryPlatformTags[1];
-#elif PX_LINUX && PX_X86
+#elif PX_LINUX && (PX_X86 || PX_ARM)
 	return sBinaryPlatformTags[2];
 #elif PX_LINUX && PX_X64
 	return sBinaryPlatformTags[3];

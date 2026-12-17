@@ -60,7 +60,7 @@ struct PropertyDefinitionHelper : public PvdPropertyDefinitionHelper
 	{
 		if(str == NULL)
 			return;
-		size_t strLen = strnlen(str, UINT64_MAX - 1);
+		size_t strLen = strnlen(str, SIZE_MAX - 1);
 		size_t endBufOffset = mNameBuffer.size();
 		size_t resizeLen = endBufOffset;
 		// account for null

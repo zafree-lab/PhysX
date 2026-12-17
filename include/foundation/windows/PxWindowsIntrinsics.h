@@ -67,7 +67,15 @@ PX_FORCE_INLINE uint32_t PxHighestSetBitUnsafe(uint64_t v)
 {
 	unsigned long retval;
 #ifndef PX_GENERATE_META_DATA
+#ifdef _WIN64
 	_BitScanReverse64(&retval, v);
+#else
+	// x86 has no 64 bit scan, do the two halves
+	if(_BitScanReverse(&retval, static_cast<unsigned long>(v >> 32)))
+		return retval + 32;
+	_BitScanReverse(&retval, static_cast<unsigned long>(v));
+	retval += 0;
+#endif
 #endif
 	return retval;
 }
@@ -89,7 +97,15 @@ PX_FORCE_INLINE uint32_t PxLowestSetBitUnsafe(uint64_t v)
 {
 	unsigned long retval;
 #ifndef PX_GENERATE_META_DATA
+#ifdef _WIN64
 	_BitScanForward64(&retval, v);
+#else
+	// x86 has no 64 bit scan, do the two halves
+	if(_BitScanForward(&retval, static_cast<unsigned long>(v)))
+		return retval;
+	_BitScanForward(&retval, static_cast<unsigned long>(v >> 32));
+	retval += 32;
+#endif
 #endif
 	return retval;
 }

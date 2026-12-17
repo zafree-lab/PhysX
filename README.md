@@ -12,4 +12,7 @@ Visual Studio 2022 for Windows and the NDK for Android.
 Libraries go to `build/<platform>/out`. Include `include/`, define `PX_PHYSX_STATIC_LIB`.
 Windows libraries use the static CRT (/MT). Android uses c++_static.
 
-Folders: `platform/` holds our extra files, the rest is the PhysX SDK (README_physx.md).
+Each build also makes `smoke`, a program that simulates a few things and prints PASS.
+
+`tests/` is ours, the rest is the PhysX SDK (README_physx.md) with small fixes for
+Android and Windows x86.

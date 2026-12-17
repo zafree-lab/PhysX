@@ -9,7 +9,9 @@
 #include "foundation/PxThread.h"
 
 #include <math.h>
-#if !PX_APPLE_FAMILY && !defined(__CYGWIN__) && !PX_EMSCRIPTEN
+#if defined(__ANDROID__)
+#include <limits.h> // PTHREAD_STACK_MIN
+#elif !PX_APPLE_FAMILY && !defined(__CYGWIN__) && !PX_EMSCRIPTEN
 #include <bits/local_lim.h> // PTHREAD_STACK_MIN
 #endif
 #include <stdio.h>
@@ -221,8 +223,11 @@ __attribute__((noreturn))
 
 void PxThreadImpl::kill()
 {
+#ifndef __ANDROID__
+	// Android has no pthread_cancel, the thread runs on until it quits
 	if(getThread(this)->state == ePxThreadStarted)
 		pthread_cancel(getThread(this)->thread);
+#endif
 	getThread(this)->state = ePxThreadStopped;
 }
 

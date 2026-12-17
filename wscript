@@ -13,7 +13,7 @@ out = 'build'
 APPNAME = 'PhysX'
 VERSION = '5.1'
 
-ANDROID_ABI = ['arm64-v8a', 'armeabi-v7a', 'x86_64']
+ANDROID_ABI = ['arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86']
 
 def options(opt):
 	grp = opt.add_option_group('PhysX')
@@ -61,7 +61,8 @@ def configure(conf):
 		'-DPX_GENERATE_STATIC_LIBRARIES=ON',
 		'-DPX_GENERATE_GPU_PROJECTS=OFF',
 		'-DPX_BUILDSNIPPETS=OFF',
-		'-DPX_BUILDPVDRUNTIME=OFF']
+		'-DPX_BUILDPVDRUNTIME=OFF',
+		'-DPHYSX_SMOKE=ON']
 	env = {}
 	abi = conf.options.android
 
@@ -87,8 +88,8 @@ def configure(conf):
 		env = msvc_env(conf, arch)
 		args.append('-DNV_USE_STATIC_WINCRT=ON')
 		if arch == 'x86':
-			# 32 bit needs the 64 bit bit scan helpers
-			args.append('-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /WX- /FI"%s/platform/windows/px_win32_compat.h"' % root)
+			# padding warnings must not stop the 32 bit build
+			args.append('-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /WX-')
 
 	folder = root + '/build/' + name
 	args += ['-DPX_OUTPUT_LIB_DIR=' + folder + '/out', '-DPX_OUTPUT_BIN_DIR=' + folder + '/out']

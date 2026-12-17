@@ -332,11 +332,8 @@ endif()
 add_library(physx_lib INTERFACE)
 
 if(ANDROID)
-  # Android compatibility shims (pthread_cancel, PTHREAD_STACK_MIN, etc.)
   set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-  include_directories(BEFORE "${PHYSX_ROOT_DIR}/platform/android/android_include")
   add_compile_options(
-    "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include ${PHYSX_ROOT_DIR}/platform/android/px_android_compat.h>"
     "$<$<COMPILE_LANGUAGE:CXX>:-Wno-error>"
     "$<$<COMPILE_LANGUAGE:CXX>:-g0>"
   )
@@ -697,4 +694,9 @@ else()
         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     )
   endif()
+endif()
+
+# links the libraries into a small program
+if(PHYSX_SMOKE)
+  add_subdirectory(tests)
 endif()

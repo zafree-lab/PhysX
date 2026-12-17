@@ -19,6 +19,10 @@ namespace physx
 
 #include <sched.h>
 
+#ifndef PTHREAD_PRIO_PROTECT
+#define PTHREAD_PRIO_PROTECT 2 // Android headers lack it
+#endif
+
 static int gMutexProtocol = PTHREAD_PRIO_INHERIT;
 
 PX_FORCE_INLINE bool isLegalProtocol(const int mutexProtocol)
@@ -69,8 +73,12 @@ PxMutexImpl::PxMutexImpl()
 	pthread_mutexattr_init(&attr);
 	pthread_mutexattr_settype(&attr, PTHREAD_MUTEX_RECURSIVE);
 #if PX_LINUX
+#if !defined(__ANDROID__) || __ANDROID_API__ >= 28
 	pthread_mutexattr_setprotocol(&attr, gMutexProtocol);
+#endif
+#ifndef __ANDROID__
 	pthread_mutexattr_setprioceiling(&attr, 0);
+#endif
 #endif
 	pthread_mutex_init(&getMutex(this)->lock, &attr);
 	pthread_mutexattr_destroy(&attr);

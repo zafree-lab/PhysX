@@ -1,0 +1,4 @@
+build/
+.lock-waf*
+waf3-*/
+__pycache__/
